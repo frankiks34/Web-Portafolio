@@ -1,0 +1,162 @@
+import { useRef, useState, useEffect } from 'react';
+import { motion, useMotionValue, useTransform, animate } from 'framer-motion';
+import { personalInfo } from '../../data/data';
+import gustavoPhoto from '../../assets/gustavo.png';
+import styles from './ArchitectureNodeMap.module.css';
+
+const NODES_DATA = [
+  { id: 0, tag: 'Desarrollo', title: 'Java & Python', sub: 'Backend & Lógica', dx: -365, dy: -175, mx: -110, my: -185, delay: 0.3 },
+  { id: 1, tag: 'Gestión TI', title: 'ITIL 4 & ISO 20000', sub: 'Servicios Bancarios', dx: 365, dy: -175, mx: 110, my: -185, delay: 0.4 },
+  { id: 2, tag: 'Base de Datos', title: 'Oracle DB Server', sub: 'Consultas & Modelado', dx: -415, dy: 15, mx: -120, my: 0, delay: 0.5 },
+  { id: 3, tag: 'Arquitectura', title: 'ArchiMate & Bizagi', sub: 'Procesos & BPMN', dx: 415, dy: 15, mx: 120, my: 0, delay: 0.6 },
+  { id: 4, tag: 'Metodologías', title: 'Scrum & GIT', sub: 'Control & Agilidad', dx: -335, dy: 205, mx: -110, my: 185, delay: 0.7 },
+  { id: 5, tag: 'Idiomas', title: 'Inglés Avanzado', sub: 'Certificación ICPNA', dx: 335, dy: 205, mx: 110, my: 185, delay: 0.8 },
+];
+
+export function ArchitectureNodeMap() {
+  const containerRef = useRef(null);
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 820);
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth <= 820);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  const nodesMotion = NODES_DATA.map(() => ({
+    x: useMotionValue(0),
+    y: useMotionValue(0),
+  }));
+
+  const handleReset = () => {
+    nodesMotion.forEach(({ x, y }) => {
+      animate(x, 0, { type: 'spring', stiffness: 120, damping: 14 });
+      animate(y, 0, { type: 'spring', stiffness: 120, damping: 14 });
+    });
+  };
+
+  const cardHalfWidth = isMobile ? 67 : 87;
+  const cardHalfHeight = isMobile ? 24 : 36;
+
+  return (
+    <section id="inicio" ref={containerRef} className={styles.viewport}>
+      <div className={styles.gridBg} />
+      <div className={styles.radarRingOuter} />
+      <div className={styles.radarRingInner} />
+
+      <svg className={styles.svgLayer}>
+        {NODES_DATA.map((node, index) => {
+          const baseX = isMobile ? node.mx : node.dx;
+          const baseY = isMobile ? node.my : node.dy;
+
+          const current = nodesMotion[index];
+          const nextIndex = (index + 1) % NODES_DATA.length;
+          const nextNode = NODES_DATA[nextIndex];
+          const nextBaseX = isMobile ? nextNode.mx : nextNode.dx;
+          const nextBaseY = isMobile ? nextNode.my : nextNode.dy;
+          const nextMotion = nodesMotion[nextIndex];
+
+          const x1 = useTransform(current.x, (val) => `calc(50% + ${baseX + val}px)`);
+          const y1 = useTransform(current.y, (val) => `calc(50% + ${baseY + val}px)`);
+          const x2 = useTransform(nextMotion.x, (val) => `calc(50% + ${nextBaseX + val}px)`);
+          const y2 = useTransform(nextMotion.y, (val) => `calc(50% + ${nextBaseY + val}px)`);
+
+          return (
+            <g key={node.id}>
+              <motion.line
+                x1="50%"
+                y1="50%"
+                x2={x1}
+                y2={y1}
+                stroke="rgba(56, 189, 248, 0.45)"
+                strokeWidth="1.8"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.6, delay: node.delay }}
+              />
+              <motion.line
+                x1={x1}
+                y1={y1}
+                x2={x2}
+                y2={y2}
+                stroke="rgba(148, 163, 184, 0.2)"
+                strokeWidth="1.2"
+                strokeDasharray="4 4"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.8, delay: node.delay + 0.2 }}
+              />
+            </g>
+          );
+        })}
+      </svg>
+
+      {NODES_DATA.map((node, index) => {
+        const baseX = isMobile ? node.mx : node.dx;
+        const baseY = isMobile ? node.my : node.dy;
+
+        return (
+          <motion.div
+            key={node.id}
+            className={styles.node}
+            style={{
+              left: `calc(50% + ${baseX - cardHalfWidth}px)`,
+              top: `calc(50% + ${baseY - cardHalfHeight}px)`,
+              x: nodesMotion[index].x,
+              y: nodesMotion[index].y,
+            }}
+            initial={{ scale: 0, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ type: 'spring', stiffness: 160, damping: 16, delay: node.delay }}
+            drag
+            dragConstraints={containerRef}
+            dragElastic={0.12}
+            dragTransition={{ power: 0.2, timeConstant: 220 }}
+            whileHover={{ scale: 1.06 }}
+            whileTap={{ scale: 0.96 }}
+          >
+            <div className={styles.nodeHeader}>
+              <span className={styles.nodeTag}>{node.tag}</span>
+              <span className={styles.statusDot} />
+            </div>
+            <span className={styles.nodeTitle}>{node.title}</span>
+            <span className={styles.nodeSub}>{node.sub}</span>
+          </motion.div>
+        );
+      })}
+
+      <motion.div
+        className={styles.centerWrapper}
+        initial={{ scale: 0.7, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ type: 'spring', stiffness: 130, damping: 15, delay: 0.15 }}
+      >
+        <div className={styles.centerCore}>
+          <img
+            src={gustavoPhoto}
+            alt={personalInfo.name}
+            className={styles.photo}
+          />
+        </div>
+        <div className={styles.centerTitle}>
+          <h1>{personalInfo.name}</h1>
+          <span>INGENIERÍA DE SISTEMAS · 10MO CICLO</span>
+        </div>
+      </motion.div>
+
+      <div className={styles.hudBottom}>
+        <span className={styles.telemetry}>
+          SYS.ARCHITECTURE // ARRASTRA Y LANZA LOS NODOS
+        </span>
+
+        <a href="#sobre-mi" className={styles.scrollPrompt}>
+          ↓ Explorar Perfil
+        </a>
+
+        <button type="button" onClick={handleReset} className={styles.resetBtn}>
+          ↻ Reorganizar Red
+        </button>
+      </div>
+    </section>
+  );
+}

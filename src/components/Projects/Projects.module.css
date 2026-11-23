@@ -1,0 +1,673 @@
+/* ───────── Sección ───────── */
+.projectsSection {
+  --nav-h: 70px;
+  --rule: rgba(148, 163, 184, 0.16);
+  --amber: #fbbf24;
+  --mint: #34d399;
+  /* Fraunces es opcional (ver nota); si no está cargada se usa Georgia */
+  --serif: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* El padding superior ya descuenta el navbar fijo: al ir a #proyectos se ve completa */
+  padding: calc(var(--nav-h) + 1.25rem) 0 2rem;
+  border-top: 1px solid var(--rule);
+  overflow: hidden;
+}
+
+/* Cuadrícula tenue tipo plano, desvanecida hacia los bordes */
+.projectsSection::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 25%, transparent 80%);
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 25%, transparent 80%);
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  width: 100%;
+}
+
+/* ───────── Encabezado ───────── */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin-bottom: clamp(1.25rem, 3vh, 2rem);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.lead {
+  margin: 0.65rem 0 0;
+  max-width: 48ch;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+/* ───────── Distribución ───────── */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: stretch;
+}
+
+/* ───────── Índice (sin cajas: solo líneas finas) ───────── */
+.list {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--rule);
+}
+
+.item {
+  position: relative;
+  flex: 1;
+  min-height: 5.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 1rem 0 1rem 1.5rem;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rule {
+  position: absolute;
+  left: 0;
+  top: -1px;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+}
+
+.itemTitle {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--text-secondary);
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.itemCategory {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  opacity: 0.6;
+  transition: opacity 0.25s ease;
+}
+
+.item:hover .itemTitle,
+.itemActive .itemTitle {
+  color: var(--text-primary);
+}
+
+.itemActive .itemTitle {
+  transform: translateX(4px);
+}
+
+.item:hover .itemCategory,
+.itemActive .itemCategory {
+  opacity: 0.9;
+}
+
+.item:focus-visible,
+.link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.link:focus-visible {
+  outline-offset: 3px;
+}
+
+/* ───────── Panel de detalle ───────── */
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(30rem, 62vh, 36rem);
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  background: rgba(15, 23, 42, 0.55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.7);
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.4rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+/* Proyecto sin problema/solución/resultado: el panel se ajusta al contenido
+   y ancla el pie abajo, en lugar de dejar un hueco enorme */
+.panelCompact {
+  min-height: 0;
+}
+
+.bodyCompact {
+  justify-content: flex-start;
+}
+
+.bodyCompact .footer {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.category {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.category::before {
+  content: '';
+  width: 1.25rem;
+  height: 1px;
+  background: var(--accent);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 8px var(--mint);
+}
+
+.projectTitle {
+  margin: 0 0 0.75rem;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.summary {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+/* ───────── Problema | Solución ───────── */
+.flow {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.flowCol {
+  padding: 1.1rem 0;
+}
+
+.flowCol:first-child {
+  padding-right: 1.75rem;
+}
+
+.flowCol + .flowCol {
+  padding-left: 1.75rem;
+  border-left: 1px solid var(--rule);
+}
+
+.problem {
+  --marker: var(--amber);
+}
+
+.solution {
+  --marker: var(--accent);
+}
+
+.flowLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.flowLabel::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--marker);
+}
+
+.flowText {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  opacity: 0.88;
+}
+
+/* ───────── Resultado: el único momento protagonista ───────── */
+.result {
+  position: relative;
+  padding-left: 1.25rem;
+}
+
+.result::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.2rem;
+  bottom: 0.2rem;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--mint);
+}
+
+.resultLabel {
+  margin: 0 0 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--mint);
+}
+
+.resultText {
+  margin: 0;
+  max-width: 54ch;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.08rem, 1.5vw, 1.25rem);
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+/* ───────── Pie ───────── */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.tech {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.tech li {
+  padding: 0 0.9rem;
+  border-left: 1px solid var(--rule);
+}
+
+.tech li:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--accent);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  border-radius: 999px;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.link svg {
+  width: 14px;
+  height: 14px;
+}
+
+.link:hover {
+  color: var(--bg-primary);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.caseNote {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* ───────── Pantallas bajas (laptops): compacta para que siga entrando completo ───────── */
+@media (min-width: 961px) and (max-height: 820px) {
+  .projectsSection {
+    padding-bottom: 1.25rem;
+  }
+
+  .body {
+    gap: 1rem;
+    padding: 1.5rem 1.9rem;
+  }
+
+  .summary {
+    line-height: 1.55;
+  }
+
+  .flowCol {
+    padding: 0.85rem 0;
+  }
+
+  .item {
+    min-height: 4.75rem;
+  }
+}
+
+/* ───────── Ventanas muy bajas (≤740px de alto): se oculta el texto de apoyo y se compacta ───────── */
+@media (min-width: 961px) and (max-height: 740px) {
+  .projectsSection {
+    padding-top: calc(var(--nav-h) + 0.75rem);
+    padding-bottom: 1rem;
+  }
+
+  .lead {
+    display: none;
+  }
+
+  .header {
+    margin-bottom: 1rem;
+  }
+
+  .title {
+    font-size: 2rem;
+  }
+
+  .panel {
+    min-height: 0;
+  }
+
+  .body {
+    gap: 0.85rem;
+    padding: 1.25rem 1.6rem;
+  }
+
+  .meta {
+    margin-bottom: 0.5rem;
+  }
+
+  .projectTitle {
+    margin-bottom: 0.5rem;
+    font-size: 1.6rem;
+  }
+
+  .summary {
+    font-size: 0.93rem;
+  }
+
+  .flowCol {
+    padding: 0.7rem 0;
+  }
+
+  .flowText {
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .resultText {
+    font-size: 1.05rem;
+  }
+
+  .item {
+    min-height: 4rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+}
+
+/* ───────── Tablet (≤960px): una columna, índice en 2×2 ───────── */
+@media (max-width: 960px) {
+  .projectsSection {
+    min-height: auto;
+    padding: calc(var(--nav-h) + 1.5rem) 0 3.5rem;
+  }
+
+  .hint {
+    display: none;
+  }
+
+  .layout {
+    /* minmax(0, 1fr) evita que el carrusel móvil ensanche toda la página */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .list {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.75rem;
+    border-bottom: 0;
+  }
+
+  .item {
+    min-height: 0;
+    padding: 1.1rem 0 1.1rem 1.25rem;
+    border-top: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .rule {
+    top: 0;
+    bottom: -1px;
+  }
+
+  .panel {
+    min-width: 0;
+    min-height: 0;
+  }
+}
+
+/* ───────── Celular (≤620px) ───────── */
+@media (max-width: 620px) {
+  .projectsSection {
+    padding: calc(var(--nav-h) + 1.25rem) 0 3rem;
+  }
+
+  .header {
+    margin-bottom: 1.15rem;
+  }
+
+  .title {
+    font-size: 1.75rem;
+  }
+
+  .lead {
+    font-size: 0.92rem;
+  }
+
+  /* Carrusel horizontal contenido dentro del ancho del celular */
+  .list {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0.5rem;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid var(--rule);
+    -webkit-mask-image: linear-gradient(to right, #000 86%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 86%, transparent 100%);
+  }
+
+  .list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .item {
+    flex: 0 0 74%;
+    max-width: 15.5rem;
+    padding: 0.85rem 0.75rem;
+    border-bottom: 0;
+    scroll-snap-align: start;
+  }
+
+  /* Espacio extra tras el último ítem para que no quede tapado por la máscara */
+  .list::after {
+    content: '';
+    flex: 0 0 1.5rem;
+  }
+
+  .rule {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: 2px;
+    box-shadow: none;
+  }
+
+  .itemTitle {
+    font-size: 1.05rem;
+  }
+
+  .itemActive .itemTitle {
+    transform: none;
+  }
+
+  .body {
+    gap: 1.15rem;
+    padding: 1.25rem;
+    overflow-wrap: break-word;
+  }
+
+  .projectTitle {
+    font-size: 1.45rem;
+  }
+
+  .summary {
+    font-size: 0.92rem;
+  }
+
+  /* Problema y solución se apilan limpios */
+  .flow {
+    grid-auto-flow: row;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+
+  .flowCol {
+    padding: 0.9rem 0;
+  }
+
+  .flowCol:first-child {
+    padding-right: 0;
+  }
+
+  .flowCol + .flowCol {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .resultText {
+    font-size: 1.02rem;
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .tech {
+    gap: 0.4rem;
+  }
+
+  .tech li,
+  .tech li:first-child {
+    padding: 0.25rem 0.65rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .link {
+    flex: 1;
+    justify-content: center;
+    padding: 0.75rem 1rem;
+  }
+}

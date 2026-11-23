@@ -1,0 +1,231 @@
+.educationSection {
+  --nav-h: 70px;
+  --rule: rgba(148, 163, 184, 0.16);
+  --mint: #34d399;
+
+  position: relative;
+  padding: calc(var(--nav-h) + 2.5rem) 0 4.5rem;
+  border-top: 1px solid var(--rule);
+  background:
+    radial-gradient(circle at 80% 30%, rgba(56, 189, 248, 0.05) 0%, transparent 55%),
+    linear-gradient(to right, rgba(56, 189, 248, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.02) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin-bottom: 2.75rem;
+}
+
+.eyebrow {
+  display: block;
+  font-family: monospace;
+  font-size: 0.78rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.85rem, 3vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.telemetryTag {
+  font-family: monospace;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  padding: 0.45rem 0.95rem;
+  border-radius: 8px;
+}
+
+/* Línea de tiempo vertical */
+.timeline {
+  position: relative;
+  max-width: 860px;
+  margin: 0 auto;
+  padding-left: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+/* Eje vertical luminoso */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    var(--accent),
+    rgba(56, 189, 248, 0.25)
+  );
+}
+
+.timelineItem {
+  position: relative;
+}
+
+/* Nodo circular sobre el eje */
+.nodeMarker {
+  position: absolute;
+  left: -2.5rem;
+  top: 1.5rem;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--bg-primary);
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nodeMarker::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Tarjeta de formación */
+.card {
+  background: linear-gradient(155deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.96));
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 16px;
+  padding: 1.5rem 1.85rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.card:hover {
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.55), 0 0 20px rgba(56, 189, 248, 0.12);
+  transform: translateX(4px);
+}
+
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 0.65rem;
+}
+
+.codeIndex {
+  font-family: monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.8px;
+}
+
+.periodBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--mint);
+  background: rgba(52, 211, 153, 0.1);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+}
+
+.pulseDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 8px var(--mint);
+}
+
+.degree {
+  margin: 0 0 0.5rem;
+  font-size: 1.28rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+.institutionRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+.institution {
+  font-weight: 600;
+  color: var(--text-primary);
+  opacity: 0.9;
+}
+
+.separator {
+  color: var(--accent);
+  opacity: 0.6;
+}
+
+/* ───────── Celular (≤620px) ───────── */
+@media (max-width: 620px) {
+  .educationSection {
+    padding: calc(var(--nav-h) + 1.5rem) 0 3.5rem;
+  }
+
+  .telemetryTag {
+    display: none;
+  }
+
+  .timeline {
+    padding-left: 1.85rem;
+    gap: 1.25rem;
+  }
+
+  .timeline::before {
+    left: 7px;
+  }
+
+  .nodeMarker {
+    left: -1.85rem;
+    top: 1.25rem;
+    width: 16px;
+    height: 16px;
+  }
+
+  .nodeMarker::after {
+    width: 6px;
+    height: 6px;
+  }
+
+  .card {
+    padding: 1.2rem 1.25rem;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+
+  .degree {
+    font-size: 1.1rem;
+  }
+}
