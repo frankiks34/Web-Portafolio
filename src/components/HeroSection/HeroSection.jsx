@@ -66,6 +66,7 @@ export function HeroSection() {
             <a href="#proyectos" className={styles.btnPrimary}>
               Explorar Proyectos →
             </a>
+            
             <a
               href={personalInfo.linkedin}
               target="_blank"

@@ -3,7 +3,7 @@ import { motion, motionValue, useTransform, animate } from 'framer-motion';
 import { personalInfo } from '../../data/data';
 import gustavoPhoto from '../../assets/gustavo.png';
 import styles from './ArchitectureNodeMap.module.css';
-
+import { Typed } from '../Effects/Effects';
 const NODES_DATA = [
   { id: 0, tag: 'Desarrollo', title: 'Java & Python', sub: 'Backend & Lógica', dx: -365, dy: -175, mx: -110, my: -185, delay: 0.3 },
   { id: 1, tag: 'Gestión TI', title: 'ITIL 4 & ISO 20000', sub: 'Servicios Bancarios', dx: 365, dy: -175, mx: 110, my: -185, delay: 0.4 },
@@ -12,7 +12,12 @@ const NODES_DATA = [
   { id: 4, tag: 'Metodologías', title: 'Scrum & GIT', sub: 'Control & Agilidad', dx: -335, dy: 205, mx: -110, my: 185, delay: 0.7 },
   { id: 5, tag: 'Idiomas', title: 'Inglés Avanzado', sub: 'En formación · ICPNA', dx: 335, dy: 205, mx: 110, my: 185, delay: 0.8 },
 ];
-
+const ROLES = [
+  'Ingeniería de Sistemas · 10mo ciclo',
+  'Desarrollo en Java y Python',
+  'Gestión de servicios TI · ITIL 4',
+  'Arquitectura empresarial · ArchiMate',
+];
 const SPRING_BACK = { type: 'spring', stiffness: 120, damping: 14 };
 
 const basePos = (node, isMobile) => ({
@@ -52,8 +57,12 @@ function Connections({ node, next, from, to, isMobile }) {
         strokeWidth="1.2"
         strokeDasharray="4 4"
         initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8, delay: node.delay + 0.2 }}
+      animate={{ opacity: 1, strokeDashoffset: -16 }}
+ transition={{
+  opacity: { duration: 0.8, delay: node.delay + 0.2 },
+  strokeDashoffset: { duration: 1.4, repeat: Infinity, ease: 'linear' },
+}}
+
       />
     </g>
   );
@@ -174,7 +183,7 @@ export function ArchitectureNodeMap() {
         </div>
         <div className={styles.centerTitle}>
           <h1>{personalInfo.name}</h1>
-          <span>INGENIERÍA DE SISTEMAS · 10MO CICLO</span>
+       <span className={styles.roles}><Typed words={ROLES} /></span>
         </div>
       </motion.div>
 

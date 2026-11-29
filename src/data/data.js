@@ -5,7 +5,10 @@ export const personalInfo = {
   phone: "+51 989388640",
   email: "gust1004avo@gmail.com",
   linkedin: "https://www.linkedin.com/in/gustavo-alonso-tafur-bustos-925541355",
-  about: "Estudiante del décimo ciclo de la carrera de Ingeniería de Sistemas, en búsqueda activa de trabajo. Persona ordenada, asertiva, disciplinada y responsable, motivada a aportar soluciones innovadoras y factibles con un sólido desempeño técnico y analítico."
+  about: "Estudiante del décimo ciclo de la carrera de Ingeniería de Sistemas, en búsqueda activa de trabajo. Persona ordenada, asertiva, disciplinada y responsable, motivada a aportar soluciones innovadoras y factibles con un sólido desempeño técnico y analítico.",
+  whatsapp: 'https://wa.me/51989388640',
+ cv: '/cv-gustavo-tafur.pdf'
+
 };
 export const skills = [
   {

@@ -1,0 +1,158 @@
+/* Brillo que sigue al cursor */
+.fx-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  width: 420px;
+  height: 420px;
+  margin: -210px 0 0 -210px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.1), transparent 65%);
+  mix-blend-mode: screen;
+}
+
+/* Foco de luz dentro de las tarjetas (--mx / --my los pone Interactions) */
+:is([class*="domainCard"], [class*="specBox"], [class*="channelCard"], [class*="formCard"], [class*="_card_"], [class*="_panel_"]) {
+  position: relative;
+}
+
+:is([class*="domainCard"], [class*="specBox"], [class*="channelCard"], [class*="formCard"], [class*="_card_"], [class*="_panel_"])::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.14), transparent 70%);
+}
+
+:is([class*="domainCard"], [class*="specBox"], [class*="channelCard"], [class*="formCard"], [class*="_card_"], [class*="_panel_"]):hover::after {
+  opacity: 1;
+}
+
+/* Botones magnéticos: la propiedad `translate` no choca con los transform de Framer */
+:is([class*="btnPrimary"], [class*="btnNav"], [class*="submitBtn"], [class*="scrollPrompt"]) {
+  transition-property: translate, transform, background-color, color, border-color, box-shadow !important;
+  transition-duration: 0.25s !important;
+}
+
+/* Volver arriba con anillo de progreso */
+.fx-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 90;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--accent);
+  background: rgba(15, 23, 42, 0.88);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 26px -8px rgba(0, 0, 0, 0.7);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.fx-top:hover {
+  color: var(--bg-primary);
+  background: var(--accent);
+}
+
+.fx-top svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.fx-top circle {
+  fill: none;
+  stroke-width: 2;
+}
+
+.fx-top .track {
+  stroke: rgba(148, 163, 184, 0.22);
+}
+
+.fx-top .bar {
+  stroke: var(--accent);
+  stroke-linecap: round;
+}
+
+.fx-top span {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* Texto que se escribe */
+.fx-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: -0.12em;
+  background: currentColor;
+  animation: fx-blink 1s steps(1) infinite;
+}
+
+@keyframes fx-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Franja de cifras */
+.fx-stats {
+  padding: 2.5rem 0;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.fx-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.fx-stat {
+  padding-left: 1rem;
+  border-left: 2px solid var(--accent);
+}
+
+.fx-stat strong {
+  display: block;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.fx-stat span {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.fx-stat small {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 760px) {
+  .fx-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1rem;
+  }
+}

@@ -4,6 +4,7 @@ import styles from './Navbar.module.css';
 
 const NAV_LINKS = [
   { id: 'inicio', label: 'Inicio', href: '#inicio' },
+  { id: 'sobre-mi', label: 'Perfil', href: '#sobre-mi' },
   { id: 'proyectos', label: 'Proyectos', href: '#proyectos' },
   { id: 'habilidades', label: 'Competencias', href: '#habilidades' },
   { id: 'educacion', label: 'Formación', href: '#educacion' },

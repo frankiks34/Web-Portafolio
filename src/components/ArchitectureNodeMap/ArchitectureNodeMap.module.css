@@ -13,7 +13,8 @@
 
 .gridBg {
   position: absolute;
-  inset: 0;
+  inset: -24px;
+  translate: calc(var(--px, 0) * -10px) calc(var(--py, 0) * -10px);
   background-image: 
     linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
@@ -24,6 +25,7 @@
 /* Anillos más amplios para acompañar el tamaño de laptop */
 .radarRingOuter,
 .radarRingInner {
+  translate: calc(var(--px, 0) * 14px) calc(var(--py, 0) * 14px); 
   position: absolute;
   border-radius: 50%;
   border: 1px dashed rgba(56, 189, 248, 0.2);
@@ -236,7 +238,7 @@
   border-radius: 8px;
   transition: all 0.2s;
 }
-
+.centerTitle .roles { display: inline-block; min-width: 30ch; }
 .resetBtn:hover {
   border-color: var(--accent);
   color: var(--accent);
